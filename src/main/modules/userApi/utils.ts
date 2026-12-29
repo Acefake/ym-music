@@ -36,9 +36,17 @@ export const getUserApis = (): LX.UserApi.UserApiInfo[] => {
         i--
       }
     }
-  } else {
-    infoFull = defaultUserApis
-    electronStore_userApi.set('userApis', userApis)
+  } else infoFull = []
+
+  // Seed existing profiles once too. Remember removals across restarts.
+  const seedDefaults = !electronStore_userApi.has('seededMolan')
+  if (seedDefaults) {
+    for (const api of defaultUserApis) {
+      if (infoFull.some(item => item.id === api.id || item.script === api.script ||
+        (item.name === api.name && item.version === api.version))) continue
+      infoFull.push({ ...api })
+      requiredUpdate = true
+    }
   }
   userApis = infoFull.map(api => {
     if (api.allowShowUpdateAlert == null) api.allowShowUpdateAlert = false
@@ -47,6 +55,7 @@ export const getUserApis = (): LX.UserApi.UserApiInfo[] => {
     return info
   })
   if (requiredUpdate) saveData()
+  if (seedDefaults) electronStore_userApi.set('seededMolan', true)
   return userApis
 }
 
@@ -110,8 +119,8 @@ const inflateScript = async(script: string) => new Promise<string>((resolve, rej
 export const importApi = async(scriptRaw: string): Promise<LX.UserApi.UserApiInfo> => {
   let scriptInfo = parseScriptInfo(scriptRaw)
   const script = await deflateScript(scriptRaw)
-  userApis ??= []
-  for (const api of userApis) {
+  const apis = getUserApis()
+  for (const api of apis) {
     const existingScript = scripts.get(api.id)
     if (existingScript === script) {
       throw new Error(`导入失败，脚本内容与已有的源「${api.name}」相同`)
@@ -122,7 +131,7 @@ export const importApi = async(scriptRaw: string): Promise<LX.UserApi.UserApiInf
     ...scriptInfo,
     allowShowUpdateAlert: true,
   }
-  userApis.push(apiInfo)
+  apis.push(apiInfo)
   scripts.set(apiInfo.id, script)
   saveData()
   return apiInfo

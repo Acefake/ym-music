@@ -107,6 +107,7 @@
   },
   "homepage": "https://github.com/Acefake/lx-music-deskto-reui#readme",
   "devDependencies": {
+    "@jitl/quickjs-singlefile-mjs-release-sync": "0.32.0",
     "@tsconfig/recommended": "^1.0.14",
     "@types/better-sqlite3": "^7.6.13",
     "@types/needle": "^3.3.0",
@@ -137,6 +138,7 @@
     "postcss": "^8.5.34",
     "postcss-pxtorem": "^6.1.0",
     "pug": "^3.0.4",
+    "quickjs-emscripten-core": "0.32.0",
     "rimraf": "^6.1.4",
     "spinnies": "github:lyswhut/spinnies#233305c58694aa3b053e3ab9af9049993f918b9d",
     "svgo": "^4.1.0",

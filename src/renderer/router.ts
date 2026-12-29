@@ -1,5 +1,6 @@
 // import Vue from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
+import Books from './views/Books.vue'
 import Artist from './views/Artist.vue'
 import Explore from './views/Explore.vue'
 import Search from './views/Search/index.vue'
@@ -13,6 +14,7 @@ import Setting from './views/Setting/index.vue'
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
+    { path: '/books', name: 'Books', component: Books },
     { path: '/artist', name: 'Artist', component: Artist },
     { path: '/explore', name: 'Explore', component: Explore },
     {

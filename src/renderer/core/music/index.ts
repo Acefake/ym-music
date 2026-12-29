@@ -1,3 +1,4 @@
+import { resolveChapter } from '@renderer/utils/books'
 // if (targetSong.key) { // 如果是已下载的歌曲
 //   const filePath = path.join(appSetting['download.savePath'], targetSong.metadata.fileName)
 //   // console.log(filePath)
@@ -35,6 +36,7 @@ export const getMusicUrl = async({
   if ('progress' in musicInfo) {
     return getDownloadMusicUrl({ musicInfo, isRefresh, onToggleSource, allowToggleSource })
   } else if (musicInfo.source == 'local') {
+    if (musicInfo.meta.audiobook) return resolveChapter(musicInfo.meta.audiobook, isRefresh)
     return getLocalMusicUrl({ musicInfo, isRefresh, onToggleSource, allowToggleSource })
   } else {
     return getOnlineMusicUrl({ musicInfo, isRefresh, quality, onToggleSource, allowToggleSource })
@@ -55,6 +57,7 @@ export const getPicPath = async({
   if ('progress' in musicInfo) {
     return getDownloadPicUrl({ musicInfo, isRefresh, listId, onToggleSource })
   } else if (musicInfo.source == 'local') {
+    if (musicInfo.meta.audiobook) return musicInfo.meta.picUrl ?? ''
     return getLocalPicUrl({ musicInfo, isRefresh, listId, onToggleSource })
   } else {
     return getOnlinePicUrl({ musicInfo, isRefresh, listId, onToggleSource })
@@ -73,6 +76,7 @@ export const getLyricInfo = async({
   if ('progress' in musicInfo) {
     return getDownloadLyricInfo({ musicInfo, isRefresh, onToggleSource })
   } else if (musicInfo.source == 'local') {
+    if (musicInfo.meta.audiobook) return { lyric: '', rawlrcInfo: { lyric: '' } }
     return getLocalLyricInfo({ musicInfo, isRefresh, onToggleSource })
   } else {
     return getOnlineLyricInfo({ musicInfo, isRefresh, onToggleSource })

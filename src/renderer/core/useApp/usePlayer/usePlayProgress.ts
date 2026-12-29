@@ -11,6 +11,8 @@ import { getMusicUrl } from '@renderer/core/music'
 import { playNext } from '@renderer/core/player'
 import { updateListMusics } from '@renderer/store/list/action'
 
+import { recordChapter } from '@renderer/utils/books/progress'
+
 const delaySavePlayInfo = throttle(savePlayInfo, 2000)
 
 export default () => {
@@ -199,7 +201,12 @@ export default () => {
   window.app_event.on('musicToggled', handleSetPlayInfo)
 
   const rOnTimeupdate = onTimeupdate(() => {
-    setNowPlayTime(getCurrentTime())
+    const time = getCurrentTime()
+    setNowPlayTime(time)
+    const track = playMusicInfo.musicInfo
+    if (track && 'source' in track && track.source == 'local' && track.meta.audiobook && time > 0) {
+      recordChapter(track, time, getDuration())
+    }
   })
 
   let currentPlayTime = 0

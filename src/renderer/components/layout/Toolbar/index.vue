@@ -17,6 +17,7 @@
       <router-link to="/songList/list" :class="{ [$style.active]: route.meta.name == 'SongList' }" :title="$t('reui_discover')"><Compass /><span>{{ $t('reui_discover') }}</span></router-link>
       <router-link to="/leaderboard" :class="{ [$style.active]: route.name == 'Leaderboard' }" :title="$t('leaderboard')"><ChartNoAxesColumn /><span>{{ $t('leaderboard') }}</span></router-link>
       <router-link to="/artist" :class="{ [$style.active]: route.name == 'Artist' }" :title="$t('artist_nav')" :aria-label="$t('artist_nav')"><Mic2 /><span>{{ $t('artist_nav') }}</span></router-link>
+      <router-link to="/books" :class="{ [$style.active]: route.name == 'Books' }" :title="$t('books_nav')" :aria-label="$t('books_nav')"><BookOpen /><span>{{ $t('books_nav') }}</span></router-link>
       <small>{{ $t('reui_collection') }}</small>
       <router-link to="/explore?library=1" :class="{ [$style.active]: library }" :title="$t('moss_library')"><Library /><span>{{ $t('moss_library') }}</span></router-link>
       <router-link :to="listLink(loveList)" :class="{ [$style.active]: listId == loveList.id }" :title="$t(loveList.name)" @contextmenu.prevent="playlists?.openMenu($event, -1)"><Heart /><span>{{ $t(loveList.name) }}</span></router-link>
@@ -31,7 +32,7 @@
 </template>
 
 <script setup>
-import { ChevronLeft, ChevronRight, House, Compass, ChartNoAxesColumn, Mic2, Library, Heart, Clock3, Settings, Sun, Moon } from '@lucide/vue'
+import { ChevronLeft, ChevronRight, House, Compass, ChartNoAxesColumn, Mic2, BookOpen, Library, Heart, Clock3, Settings, Sun, Moon } from '@lucide/vue'
 import { computed, ref } from '@common/utils/vueTools'
 import { useRoute } from '@common/utils/vueRouter'
 import { loveList } from '@renderer/store/list/state'

@@ -1,4 +1,12 @@
 <template>
+  <router-link
+    v-if="song?.name"
+    :class="$style.mv"
+    :to="{ name: 'Search', query: { text: [song.name, song.singer].filter(Boolean).join(' '), type: 'mv', source: 'all', page: 1 } }"
+    :title="$t('mv_search')"
+    @click.stop
+    @dblclick.stop
+  >MV</router-link>
   <span v-if="badge == 'hires'" class="no-select badge badge-hires">{{ $t('tag__lossless_24bit') }}</span>
   <span v-else-if="badge == 'lossless'" class="no-select badge badge-theme-primary">{{ $t('tag__lossless') }}</span>
   <span v-else-if="badge == 'hq'" class="no-select badge badge-theme-secondary">{{ $t('tag__high_quality') }}</span>
@@ -76,6 +84,19 @@ const badge = computed(() => {
 </script>
 
 <style lang="less" module>
+.mv {
+  flex: none;
+  margin-left: 6px;
+  padding: 1px 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--color-650);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  &:hover, &:focus-visible { color: var(--color-primary); }
+}
 .sourceLogo {
   flex: none;
   display: inline-flex;

@@ -50,10 +50,15 @@ export default () => {
     position?: number
     playbackRate?: number
   } = {}) => {
+    const duration = state.duration ?? getDuration()
+    if (!Number.isFinite(duration) || duration <= 0) {
+      navigator.mediaSession.setPositionState()
+      return
+    }
     navigator.mediaSession.setPositionState({
-      duration: state.duration ?? getDuration(),
+      duration,
       playbackRate: state.playbackRate ?? getPlaybackRate(),
-      position: state.position ?? getCurrentTime(),
+      position: Math.max(0, Math.min(duration, state.position ?? getCurrentTime())),
     })
   }
 

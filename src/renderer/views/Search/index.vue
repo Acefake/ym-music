@@ -2,7 +2,8 @@
   <div :class="$style.container">
     <div :class="$style.header">
       <button :class="$style.back" @click="returnToBrowse">← {{ $t('back') }}</button>
-      <base-tab v-model="source" :list="sources" @change="handleSourceChange" />
+      <span v-if="searchType == 'mv'">{{ $t('source_wy') }}</span>
+      <base-tab v-else v-model="source" :list="sources" @change="handleSourceChange" />
       <base-tab v-model="searchType" :list="searchTypes" @change="handleTypeChange" />
     </div>
     <div v-if="emptyAggregate" :class="$style.empty">
@@ -10,7 +11,8 @@
       <button :class="$style.back" @click="retry">{{ $t('reui_retry') }}</button>
     </div>
     <div :class="$style.main">
-      <song-list-list v-if="searchType == 'songlist'" v-show="searchText" :page="page" :source-id="source" />
+      <mv-list v-if="searchType == 'mv'" :text="searchText" :page="page" />
+      <song-list-list v-else-if="searchType == 'songlist'" v-show="searchText" :page="page" :source-id="source" />
       <music-list v-else v-show="searchText" :page="page" :source-id="source" />
       <blank-view :visible="!searchText" :source="source" />
     </div>
@@ -25,6 +27,7 @@ import * as songLists from '@renderer/store/search/songlist'
 import * as music from '@renderer/store/search/music'
 
 import MusicList from './MusicList/index.vue'
+import MvList from './MvList.vue'
 import SongListList from './SongListList/index.vue'
 import BlankView from './components/BlankView.vue'
 import { computed, ref } from '@common/utils/vueTools'
@@ -71,6 +74,7 @@ const verifyQueryParams = async(to, from, next) => {
 export default {
   components: {
     MusicList,
+    MvList,
     SongListList,
     BlankView,
   },
@@ -101,6 +105,7 @@ export default {
       return [
         { label: window.i18n.t('search__type_music'), id: 'music' },
         { label: window.i18n.t('search__type_songlist'), id: 'songlist' },
+        { label: 'MV', id: 'mv' },
       ]
     })
     const handleTypeChange = (type) => {
@@ -117,6 +122,7 @@ export default {
 
     return {
       emptyAggregate: computed(() => {
+        if (searchType.value == 'mv') return false
         const info = (searchType.value == 'songlist' ? songLists : music).listInfos.all
         return source.value == 'all' && searchText.value && info.page == page.value &&
           !info.list.length && info.noItemLabel != window.i18n.t('list__loading')

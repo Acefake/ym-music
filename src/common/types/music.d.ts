@@ -32,6 +32,7 @@ declare namespace LX {
     }
 
     interface MusicInfoMeta_local extends MusicInfoMetaBase {
+      audiobook?: { albumId: string, freeCount?: number, key: string, page?: number, url?: string }
       filePath: string
       ext: string
     }

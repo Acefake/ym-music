@@ -1,13 +1,13 @@
 <template>
   <div :class="$style.player">
     <div :class="$style.controls">
-      <button :class="$style.mode" :aria-pressed="mode == 'random'" :aria-label="$t('player__play_toggle_mode_random')" @click="toggleNextPlayMode(mode == 'random' ? 'list' : 'random')"><Shuffle :size="17" /></button>
+      <button v-if="!isBook" :class="$style.mode" :aria-pressed="mode == 'random'" :aria-label="$t('player__play_toggle_mode_random')" @click="toggleNextPlayMode(mode == 'random' ? 'list' : 'random')"><Shuffle :size="17" /></button>
       <button :aria-label="$t('player__prev')" @click="playPrev()"><SkipBack fill="currentColor" :size="19" /></button>
       <button class="main-play" :aria-label="isPlay ? $t('player__pause') : $t('player__play')" @click="togglePlay">
         <Pause v-if="isPlay" :size="24" /><Play v-else :size="24" />
       </button>
       <button :aria-label="$t('player__next')" @click="playNext()"><SkipForward fill="currentColor" :size="19" /></button>
-      <button :class="$style.mode" :aria-pressed="looping" :aria-label="nextTogglePlayName" @click="cycleLoop">
+      <button v-if="!isBook" :class="$style.mode" :aria-pressed="looping" :aria-label="nextTogglePlayName" @click="cycleLoop">
         <Repeat1 v-if="mode == 'singleLoop'" :size="17" /><Repeat v-else :size="17" />
       </button>
     </div>
@@ -81,6 +81,7 @@ const lyricMenu = ref(false)
 const { nextTogglePlayName, toggleNextPlayMode } = useNextTogglePlay()
 const { toggleDesktopLyricBtnTitle, toggleLockDesktopLyric } = useToggleDesktopLyric()
 const { nowPlayTimeStr, maxPlayTimeStr, progress, isActiveTransition, handleTransitionEnd } = usePlayProgress()
+const isBook = computed(() => !!playMusicInfo.musicInfo?.meta?.audiobook)
 const mode = computed(() => appSetting['player.togglePlayMethod'])
 const looping = computed(() => ['listLoop', 'singleLoop'].includes(mode.value))
 const desktopLyricActive = computed(() => appSetting['desktopLyric.enable'] && !appSetting['desktopLyric.taskbarMode'])
